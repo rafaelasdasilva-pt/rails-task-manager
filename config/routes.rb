@@ -11,4 +11,24 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  # caminho para a def index na pasta tasks_controller
+  get "tasks", to: "tasks#index", as: :tasks
+
+  # Rota para mostrar o formulário vazio
+  get "tasks/new", to: "tasks#new", as: :new_task
+
+  # Rota para receber os dados e salvar
+  post "tasks", to: "tasks#create"
+
+  # Rota para mostrar o formulário preenchido
+  get "tasks/:id/edit", to: "tasks#edit", as: :edit_task
+
+    # Rota para receber os dados editados
+  patch "tasks/:id", to: "tasks#update"
+
+  # caminho para a def show na pasta tasks_controller
+  get "tasks/:id", to: "tasks#show", as: :task
+
+  delete "tasks/:id", to: "tasks#destroy"
 end
